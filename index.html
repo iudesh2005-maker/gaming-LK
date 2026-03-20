@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Simple Clicker</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { background: #1a1a1a; color: white; text-align: center; font-family: sans-serif; }
+        .coin { width: 150px; cursor: pointer; transition: transform 0.1s; margin-top: 50px; }
+        .coin:active { transform: scale(0.9); }
+        h1 { font-size: 3rem; margin: 10px 0; }
+        button { background: #2481cc; color: white; border: none; padding: 10px 20px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <p id="user-name">Loading...</p>
+    <div id="score-container">
+        <p>Coins Collected</p>
+        <h1 id="score">0</h1>
+    </div>
+    <img src="https://cdn-icons-png.flaticon.com/512/217/217853.png" class="coin" onclick="addScore()">
+    <br><br>
+    <button onclick="Telegram.WebApp.close()">Exit Game</button>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // Full screen කරන්න
+
+        let score = 0;
+        let userP = document.getElementById("user-name");
+        
+        // User නම පෙන්නන්න
+        if (tg.initDataUnsafe.user) {
+            userP.innerText = "Hello, " + tg.initDataUnsafe.user.first_name + "!";
+        }
+
+        function addScore() {
+            score++;
+            document.getElementById("score").innerText = score;
+            // මෙතනදී ඔයාට score එක database එකකට යවන්න පුළුවන් (API එකක් හරහා)
+        }
+    </script>
+</body>
+</html>
